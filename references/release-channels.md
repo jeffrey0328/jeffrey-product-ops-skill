@@ -12,6 +12,7 @@ A local-channel desktop build (version carries a `-local.<stamp>` suffix) picks 
 
 Must: treat the files as the channel switch; changing channels means writing/removing the file and restarting the app once, because selection happens at startup. Later publishes on the selected channel are picked up by the running app's periodic check without a restart.
 Must: keep the token file renamed (for example `.disabled`) rather than deleted when parking a channel, so switching back is a rename.
+Must: when a release introduces a new channel, also place that release on a channel the currently installed binary still reads (bootstrap copy of installer plus manifest), because the installed base cannot discover a channel it does not know; after it installs the bootstrap release, the new channel takes over.
 Must not: write a token value into chat, a commit, or any file other than the token file itself; collect it with the private-input tool.
 
 ## Publish flow

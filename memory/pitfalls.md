@@ -13,6 +13,7 @@ Experience records from release/deploy/infra runs. Read `## Distilled` before th
 | Benchmark looks like an endless loop of page opens | Finite paired runs open the page once per pair; stream output to a log and explain the pattern before starting |
 | Headless benchmark refuses interaction metrics | Headless draws nothing to a display; use it for duration metrics only and state the refusal |
 | Benchmark exit nonzero while intervals cross zero | Background-load and variance warnings mean undetermined, not regression; read verdicts and record the environment limit |
+| Installed app never sees releases on a newly added channel | The installed binary predates the channel; bootstrap-copy the release onto a channel it still reads, then let the new channel take over |
 
 ## Log
 
@@ -54,4 +55,12 @@ Experience records from release/deploy/infra runs. Read `## Distilled` before th
 **Symptom**: the user saw repeated new-conversation page opens and asked whether an infinite loop was running; a tail-only pipe hid all progress for 15+ minutes; the headless rerun exited nonzero.
 **Cause**: paired runs open the measured page once per pair by design; the pipe buffered output; nonzero exit came from background-load and variance warnings while both cases' intervals crossed zero (no regression signal); headless refuses interaction metrics because nothing reaches a display.
 **Do next time**: stream the run to a log, explain the per-pair page opens before starting, use headless only for duration metrics, and read verdicts instead of the exit code. Steps now live in `references/release-channels.md` § Performance gate.
+**Logged**: 2026-12-09
+
+### Installed base blind to a newly added channel
+
+**Applies to**: shipping a release that introduces a new update channel.
+**Symptom**: after publishing to the new site, the installed app reported up-to-date forever; its log's "latest version" equalled the local-directory manifest, not the site's.
+**Cause**: the installed binary was built before the channel-selection code existed, so it only read the channels it knew; the new channel's releases were invisible to it.
+**Do next time**: bootstrap-copy the release (installer plus manifest) onto a channel the installed binary still reads; it installs that, and the new channel takes over from then on. Steps now live in `references/release-channels.md` § Channel selection.
 **Logged**: 2026-12-09
