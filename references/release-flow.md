@@ -10,7 +10,7 @@ This flow is the shared norm; the scripts that implement it are owned per produc
 2. Publish surfaces in a fixed order, immutable artifact first and manifest second, manifest moved atomically where the surface allows.
 3. Read every configured surface back: the manifest-serving surface must name the version; the release-host surface must carry the artifact and manifest assets; a directory surface must hold both files.
 4. Clean staging only after every surface read back; otherwise keep it and name the missing surface.
-5. On a later run, if a manifest-serving surface holds a version the release host lacks, repair the release host from the serving surface's own artifact — do not build a new version and leave the gap.
+5. On a later run, if a manifest-serving surface holds a version the release host lacks, repair the release host from the serving surface's own artifact — do not build a new version and leave the gap. When the kept staging of the interrupted run still holds that exact artifact set (its manifest matches the serving surface's byte-for-byte), upload from staging instead of re-downloading over the serving surface's asset route.
 6. If the release introduces a surface the installed base cannot read, also place the release on a surface the installed base still reads (bootstrap); the new surface takes over after that install.
 
 ## Surfaces
@@ -27,7 +27,7 @@ Retention is a per-surface policy, not a global one: the feed stays small, the r
 
 Must: one version string across all surfaces, taken from the manifest, never re-stamped per surface.
 Must: per-surface read-back inside the publishing run; a success line without read-backs is a claim, not a proof.
-Must: repair from the surface that has the version; a rebuild creates a second version and leaves the first gap.
+Must: repair from the surface that has the version; a rebuild creates a second version and leaves the first gap. Prefer kept staging whose manifest matches the serving surface over re-downloading through that surface's asset route.
 Must: bootstrap onto a surface the installed base reads whenever a release adds a surface; the installed base cannot discover what it does not know.
 Must not: clean staging or delete old artifacts before the read-backs pass; cleanup order is what makes a checking updater never see a manifest pointing at a missing artifact.
 

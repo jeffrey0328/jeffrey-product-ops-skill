@@ -14,7 +14,7 @@ Experience records from release/deploy/infra runs. Read `## Distilled` before th
 | Headless benchmark refuses interaction metrics | Headless draws nothing to a display; use it for duration metrics only and state the refusal |
 | Benchmark exit nonzero while intervals cross zero | Background-load and variance warnings mean undetermined, not regression; read verdicts and record the environment limit |
 | Installed app never sees releases on a newly added channel | The installed binary predates the channel; bootstrap-copy the release onto a channel it still reads, then let the new channel take over |
-| Publish dies mid-upload; release host holds a draft with only the manifest | Delete the draft without `--cleanup-tag` (drafts carry no tag), then rerun the publish script so its repair branch uploads from the site instead of rebuilding |
+| Publish dies mid-upload; release host holds a draft with only the manifest | Delete the draft without `--cleanup-tag` (drafts carry no tag); repair from kept staging when its manifest matches the site, else rerun the publish script's repair branch instead of rebuilding |
 | Web terminal prompt shows a command nobody typed | It is the terminal AI's suggestion; clear the line before typing and verify each command by its output, not by the typed text |
 
 ## Log
@@ -72,7 +72,7 @@ Experience records from release/deploy/infra runs. Read `## Distilled` before th
 **Applies to**: multi-surface publish scripts that create the release-host entry before all assets finish uploading.
 **Symptom**: the installer upload died with a connection EOF after the manifest had landed; the script exited nonzero and kept staging; the release host showed a draft whose only asset was the manifest.
 **Cause**: the release entry exists before assets complete, and a draft carries no git tag, so tag cleanup on delete fails with 422 after the release itself is already gone.
-**Do next time**: delete the draft without `--cleanup-tag`, confirm it is gone, then rerun the publish script: its repair branch uploads the site's own installer to the release host without rebuilding. Prove both surfaces by read-back afterwards.
+**Do next time**: delete the draft without `--cleanup-tag`, confirm it is gone, then repair without rebuilding: upload the kept staging's installer and manifest when the staging manifest matches the serving surface byte-for-byte (the site's asset route may reset large downloads); otherwise rerun the publish script so its repair branch uploads from the site. Prove both surfaces by read-back afterwards.
 **Logged**: 2026-12-09
 
 ### Web terminal AI suggestion sits at the prompt
