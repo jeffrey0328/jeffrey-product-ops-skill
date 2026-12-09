@@ -1,4 +1,4 @@
-# jeffrey-release-ops-skill
+# jeffrey-product-ops-skill
 
 [English](README-EN.md)
 
@@ -9,11 +9,11 @@
 通过当前 Agent 安装，不要手工克隆：
 
 ```
-请把 skill「jeffrey-release-ops-skill」安装到你当前所在的 Agent 应用。
-仓库：https://github.com/jeffrey0328/jeffrey-release-ops-skill.git
+请把 skill「jeffrey-product-ops-skill」安装到你当前所在的 Agent 应用。
+仓库：https://github.com/jeffrey0328/jeffrey-product-ops-skill.git
 步骤：
 1. 先读取并遵守你当前这个 Agent 的 skill 规范（安装目录、frontmatter、挂载方式、项目指针、人类页要求）。未读到该规范之前不要改文件。不要凭记忆套用某一个 Agent 产品的路径和字段。
-2. 按该规范把该仓库克隆到当前 Agent 的默认 skills 路径，文件夹名用「jeffrey-release-ops-skill」。
+2. 按该规范把该仓库克隆到当前 Agent 的默认 skills 路径，文件夹名用「jeffrey-product-ops-skill」。
 3. 再按该规范改本 skill 里需要对接到当前 Agent 的部分。不要通读 references/、examples/ 里的流程正文。
 4. 把 local.example.md 复制为 local.md（已被 git 忽略），按本机实际情况填写服务器、域名、站点、密钥路径等绑定。
 ```
@@ -29,7 +29,7 @@
 
 ## 怎么用
 
-条件自动：谈到发版、打包、更新通道、自建站点、云服务器、解析、证书、存储上传，或更新卡住时按 description 自动加载；也可 `@jeffrey-release-ops-skill` 或 `/jeffrey-release-ops-skill` 粘贴调用。
+条件自动：谈到发版、打包、更新通道、自建站点、云服务器、解析、证书、存储上传，或更新卡住时按 description 自动加载；也可 `@jeffrey-product-ops-skill` 或 `/jeffrey-product-ops-skill` 粘贴调用。
 
 | 你说什么 | 会发生什么 |
 |----------|------------|
