@@ -20,7 +20,7 @@ Steps:
 
 ## Features
 
-- Publishing: fixed publish order (installer before manifest, atomic manifest move) and three read-backs after every publish (feed manifest, site directory, remote release list).
+- Publishing: fixed publish order (installer before manifest, atomic manifest move) and three read-backs after every publish (feed manifest, site directory, remote release list); releases with UI changes add a base/head performance comparison read by interval verdicts, not exit codes.
 - Update channels: feed-url file over token file over local directory, channel switch and parking by file operations, log-based diagnosis of a stuck update.
 - Self-hosted site: DNS record, nginx static site with the ACME path, per-host certificate with renewal, probe verification, in order.
 - Servers and uploads: web-terminal bootstrap, dedicated passphrase-less key, scp uploads and old-package cleanup (site keeps latest, release host keeps history).

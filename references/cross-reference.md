@@ -5,7 +5,7 @@ Who references each tracked file (whole or §). Read before editing any file of 
 | File | Referenced by |
 |------|---------------|
 | `SKILL.md` | auto-attach via description; `README.md` / `README-EN.md` 怎么用 |
-| `references/release-channels.md` | `SKILL.md` Route; `references/proxy-and-network.md` § Stalled asset downloads; `examples/case-selfhosted-feed.md` |
+| `references/release-channels.md` | `SKILL.md` Route; `references/proxy-and-network.md` § Stalled asset downloads; `examples/case-selfhosted-feed.md`; `memory/pitfalls.md` § Benchmark run read as a runaway loop (§ Performance gate) |
 | `references/cloud-site.md` | `SKILL.md` Route; `examples/case-selfhosted-feed.md` |
 | `references/proxy-and-network.md` | `SKILL.md` Route; `references/release-channels.md` § Diagnosing a stuck update |
 | `references/local-bindings.md` | `SKILL.md` Route + Always; `references/cloud-site.md` intro; `references/release-channels.md` § Channel selection; `references/token-lifecycle.md` intro |

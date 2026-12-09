@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-09 15:19 +08
+
+- 改了什么：发布流程新增「性能门」一节（流式落盘、无头只量时长指标、读区间结论而非退出码、开跑前说明每轮开页一次）；经验记录补三条蒸馏行与一条完整日志；关联记录、双语 README 功能行同步。
+- 为何：本轮带界面改动的发布验收中，性能对照被用户误读为死循环（尾管隐藏进度＋每轮开页），无头跑退出码非零但区间跨零＝无回归信号；属可复用验收步骤，按演进回路沉淀。
+- 涉及：references/release-channels.md、references/cross-reference.md、memory/pitfalls.md、README.md、README-EN.md、DEVLOG.md。
+
 ## 2026-12-09 11:46 +08
 
 - 改了什么：新增 references/token-lifecycle.md（令牌申请/延长/更换/到期诊断/三处回读验收），全部步骤来自浏览器实测：Edit 与权限编辑均无有效期字段，Regenerate 表单带有效期下拉（默认 30 天）且旧秘密立即失效，故延长＝再生成兼更换；枢纽路由、关联记录、双语 README 功能与调用行、local 模板与本机绑定新增 GITHUB_TOKEN_FILE / GITHUB_TOKEN_EXPIRES 两键同步。
