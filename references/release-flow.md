@@ -37,12 +37,13 @@ Must: each platform owns its release script in the product's repo; the skill car
 
 | Platform | Script home | Surfaces it publishes |
 |----------|-------------|----------------------|
+| Web | the product repo's deploy script | server directory plus service reload; no updater manifest |
 | Windows desktop | the product repo's desktop package (site script, exists) | static feed, release host, local directory while bootstrapping |
-| Mac desktop | the product repo's mac publish script (write when needed) | appcast feed, release host; signing and notarization before upload |
-| Android self-distributed | the product repo's android publish script (write when needed) | APK feed with the platform's manifest format, release host; signing key kept per product |
-| iOS | a store-submission playbook, not a publisher script | store console steps; self-hosted surfaces only for beta metadata |
-| Web service | the product repo's deploy script | server directory plus service reload; no updater manifest |
+| Android | self-distributed: the product repo's android publish script; Play store: a store-submission playbook like iOS (both after a proven run) | APK feed with the platform's manifest format, release host; signing key kept per product |
+| iOS | a store-submission playbook, not a publisher script (after a proven run) | store console steps; self-hosted surfaces only for beta metadata |
+| Mac | the product repo's mac publish script (after a proven run) | appcast feed, release host; signing and notarization before upload |
 
 Must: every owned script implements § Flow and § Guarantees for its surfaces — ordered immutable-first uploads, atomic manifest moves, per-surface read-back inside the run, repair from the surface that has the version, bootstrap onto what the installed base reads, per-surface retention.
 Must: keep the product's build smoke test before publishing; the publish half assumes the artifact set already proved it opens.
-Must: when a platform enters use, write its script in the product repo and add a row here; do not extend another platform's script to cover it.
+Must: write a platform's script or playbook only after a real release on that platform has run end-to-end once; record that run as a case in `examples/` and derive the row from what the run showed. Speculative adapters are sunk cost and wrong abstraction at once.
+Must: do not extend another platform's script to cover a new platform; each row's script lives in its product repo.
