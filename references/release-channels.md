@@ -1,6 +1,8 @@
 # Release channels and publishing
 
-读法: switching or debugging a channel → § Channel selection; shipping a build → § Publish flow; proving a publish → § Read-back; an update that spins → § Diagnosing a stuck update.
+读法: switching or debugging a channel → § Channel selection; shipping a build → § Publish flow; proving a publish → § Read-back; an update that spins → § Diagnosing a stuck update; the performance gate → § Performance gate.
+
+The shared norm behind these bindings (ordered surfaces, read-backs, repair, bootstrap, script ownership) lives in `references/release-flow.md`.
 
 ## Channel selection
 
@@ -29,6 +31,8 @@ The site publish then, in order: uploads the immutable installer first; uploads 
 Must: keep that order — installer before manifest, manifest move atomic, cleanup after the new manifest is live — so a checking updater never sees a manifest pointing at a missing or half-written installer.
 Must: run publishes from a checkout that contains the intended commits; verify branch and HEAD against the remote before building.
 Must: hold the publish lock the scripts use; a second publish waits or fails rather than racing the first.
+Must: ship feature releases through the site script only; the local-directory script is for dev iteration. The site script publishes both surfaces from one build and reads both back (site manifest names the version; GitHub release carries installer and manifest assets) before cleaning staging.
+Must: on a partial publish, repair the missing surface from the surface that has the version (the site script does this from the site's own installer) instead of building a new version and leaving the gap.
 
 ## Read-back
 

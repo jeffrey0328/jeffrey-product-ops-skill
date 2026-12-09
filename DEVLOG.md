@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-09 16:12 +08
+
+- 改了什么：新增通用发版规范 references/release-flow.md（单构建、多面有序、逐面回读、续传、引导、按面留存）；撤下刚写的共享通用发布脚本，改为「脚本按平台自有」归属表（Windows 已有、Mac/Android 用到时写、iOS 走商店 playbook、网页走部署脚本）；枢纽路由、关联记录、双语 README 同步。
+- 为何：用户先选「连脚本一起通用化」，看完好处与最差结果分析后反转为「不同类单独管理尤其是脚本」，并澄清分类轴是平台而非产品类别；共享脚本的爆炸半径与单机依赖是最差结果主因。
+- 涉及：references/release-flow.md、references/release-channels.md、references/cross-reference.md、SKILL.md、README.md、README-EN.md、DEVLOG.md；删除 scripts/publish-release.ts。
+
 ## 2026-12-09 15:52 +08
 
 - 改了什么：通道选择一节新增引导规则：引入新通道的发布必须同时放进当前安装版仍认得的通道（引导拷贝安装包＋清单），否则存量安装版永远发现不了新通道；经验记录补一条蒸馏行与一条完整日志。
