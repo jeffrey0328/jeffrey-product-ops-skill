@@ -39,6 +39,15 @@ After every publish, prove all three surfaces:
 
 A publish script's final success line is a claim; the three read-backs are the proof. Record failures of any read-back as a failed publish even when the script exited zero.
 
+## Performance gate
+
+When a release carries UI changes, run the product's navigation benchmark base-versus-head before accepting:
+
+1. Stream the run's output to a log file as it runs; a tail-only pipe hides progress for the whole run and makes a finite paired run look like an endless loop.
+2. Headless mode is acceptable for duration metrics and keeps windows from popping; interaction and frame metrics are refused headless because nothing reaches a display — say so instead of reporting them as zero.
+3. Read the verdicts, not the exit code: intervals crossing zero mean no regression signal; background-load warnings mean the machine could not decide, which is an environment limit to record, not a code regression.
+4. A finite paired run opens the measured page once per pair by design; expect repeated page opens and say so before starting, so the user does not read it as a runaway loop.
+
 ## Diagnosing a stuck update
 
 Read the installed app's main log (directory in `local.md`): the updater logs its configured channel, each state change, the found version, and download errors. Map the symptom:

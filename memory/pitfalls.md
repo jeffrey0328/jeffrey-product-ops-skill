@@ -10,6 +10,9 @@ Experience records from release/deploy/infra runs. Read `## Distilled` before th
 | Long command typed into a web terminal stalls or leaves a half-entered shell | Upload a script file through the terminal file manager; run it with one short command; cancel partial lines first |
 | ssh offers a key, server accepts it, batch auth still denied | The key carries a passphrase; use a dedicated passphrase-less automation key |
 | Browser automation refuses a console host as a private address | Tunnel-proxy fake-IP DNS; allow the exact hostname in the tab allowlist |
+| Benchmark looks like an endless loop of page opens | Finite paired runs open the page once per pair; stream output to a log and explain the pattern before starting |
+| Headless benchmark refuses interaction metrics | Headless draws nothing to a display; use it for duration metrics only and state the refusal |
+| Benchmark exit nonzero while intervals cross zero | Background-load and variance warnings mean undetermined, not regression; read verdicts and record the environment limit |
 
 ## Log
 
@@ -43,4 +46,12 @@ Experience records from release/deploy/infra runs. Read `## Distilled` before th
 **Symptom**: opening a console tab was blocked because the hostname resolved into a private-looking range.
 **Cause**: the tunnel's fake-IP DNS returns synthetic addresses; the automation treats them as private networks.
 **Do next time**: name the exact console hostname in the tab's domain allowlist instead of widening to wildcards.
+**Logged**: 2026-12-09
+
+### Benchmark run read as a runaway loop
+
+**Applies to**: paired base/head performance gates on a busy user machine.
+**Symptom**: the user saw repeated new-conversation page opens and asked whether an infinite loop was running; a tail-only pipe hid all progress for 15+ minutes; the headless rerun exited nonzero.
+**Cause**: paired runs open the measured page once per pair by design; the pipe buffered output; nonzero exit came from background-load and variance warnings while both cases' intervals crossed zero (no regression signal); headless refuses interaction metrics because nothing reaches a display.
+**Do next time**: stream the run to a log, explain the per-pair page opens before starting, use headless only for duration metrics, and read verdicts instead of the exit code. Steps now live in `references/release-channels.md` § Performance gate.
 **Logged**: 2026-12-09
