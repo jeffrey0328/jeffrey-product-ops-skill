@@ -23,3 +23,5 @@ REPO_PATH=<product repo checkout path on this machine>
 PUBLISH_LOCAL_SCRIPT=<script name publishing to the local directory feed>
 PUBLISH_SITE_SCRIPT=<script name publishing to the site and release host>
 RELEASE_REPO=<owner/repo keeping release history>
+GITHUB_TOKEN_FILE=<path of the product's release-host token file>
+GITHUB_TOKEN_EXPIRES=<YYYY-MM-DD expiry recorded from the token page>

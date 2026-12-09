@@ -14,6 +14,7 @@ Playbooks for shipping product releases and running the infrastructure they land
 | Publish/package a release, choose or switch an update channel, debug an update that spins or fails | `references/release-channels.md` |
 | Set up or change a self-hosted update site, cloud server, DNS record, TLS certificate, upload path or release storage | `references/cloud-site.md` |
 | A release download stalls, resets, or crawls; proxy questions about the product's network paths | `references/proxy-and-network.md` |
+| Apply, extend or replace a release-host access token; an update check failing authentication | `references/token-lifecycle.md` |
 | Where a machine-local value lives, adding a server/domain/key binding, privacy of committed content | `references/local-bindings.md` |
 | After a run taught something new (evolving kind): record or distil it | `references/update-loop.md`, then `memory/pitfalls.md` |
 | Worked end-to-end case to copy | `examples/case-index.md` |

@@ -25,6 +25,7 @@ Steps:
 - Self-hosted site: DNS record, nginx static site with the ACME path, per-host certificate with renewal, probe verification, in order.
 - Servers and uploads: web-terminal bootstrap, dedicated passphrase-less key, scp uploads and old-package cleanup (site keeps latest, release host keeps history).
 - Network diagnosis: the three network paths and their proxy rules; telling a dead download from a slow one.
+- Token lifecycle: apply (minimal scope, re-auth handed to the user, clipboard-to-file), extend (observed: no direct expiry edit; regenerating is extend plus replace), replace and expiry diagnosis, with three read-backs.
 - Machine bindings: `local.md` key conventions, adding missing keys, secrets only via private input, pre-commit privacy scan.
 
 ## How to use
@@ -38,6 +39,7 @@ Conditional auto-load: the description fires when the conversation touches publi
 | "add an update site", "change server/domain" | Reads the site flow, reads local.md bindings first, verifies step by step |
 | "does it use my proxy" | Answers per network path after checking OS proxy, environment and tunnel adapter |
 | "record this server / this access" | Writes keys into local.md and the example template; committed prose keeps placeholders |
+| "the token expired", "swap the token", "apply for a token" | Reads the token lifecycle: regenerate/create → clipboard → file → three read-backs |
 
 ## Common changes
 
@@ -47,6 +49,7 @@ Conditional auto-load: the description fires when the conversation touches publi
 | Site / certificate / upload practice | "In the site flow, change … to …" |
 | This machine's servers, domains, keys | "Record … in the local document" (touches local.md and template keys only) |
 | Trigger policy | "Make this skill resident / manual-only / conditional" |
+| Token apply/extend/replace practice | "In the token flow, change … to …" |
 | A pitfall from a run | "Record the … pitfall from this run into the skill" |
 
 ## Extras
