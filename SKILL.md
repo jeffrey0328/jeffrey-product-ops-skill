@@ -1,9 +1,9 @@
 ---
-name: jeffrey-release-ops-skill
+name: jeffrey-product-ops-skill
 description: Load before publishing or packaging a release, switching or debugging an update channel, setting up a self-hosted update site, cloud server, DNS, TLS certificate or release storage; also when an update download stalls or spins. Covers release/deploy playbooks and machine-local cloud bindings.
 ---
 
-# Release ops
+# Product ops
 
 Playbooks for shipping product releases and running the infrastructure they land on: update channels, self-hosted update sites, cloud servers, DNS, certificates, storage and uploads. Machine-local endpoints and credentials locations live in `local.md` (git-ignored); read it before any operation that touches the user's infrastructure.
 

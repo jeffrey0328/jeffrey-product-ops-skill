@@ -1,4 +1,4 @@
-# jeffrey-release-ops-skill
+# jeffrey-product-ops-skill
 
 [中文](README.md)
 
@@ -9,11 +9,11 @@ Release and deployment operations: fixed playbooks for shipping releases and upd
 Install through the current agent, not by hand:
 
 ```
-Install the skill "jeffrey-release-ops-skill" into the agent app you are currently running in.
-Repo: https://github.com/jeffrey0328/jeffrey-release-ops-skill.git
+Install the skill "jeffrey-product-ops-skill" into the agent app you are currently running in.
+Repo: https://github.com/jeffrey0328/jeffrey-product-ops-skill.git
 Steps:
 1. First read and follow this agent app's current skill spec (install directory, frontmatter, how skills are attached, project pointers, human-page requirements). Do not edit files until that spec is read. Do not apply another agent product's paths or fields from memory.
-2. Following that spec, clone this repo into this agent app's default skills path, using the folder name "jeffrey-release-ops-skill".
+2. Following that spec, clone this repo into this agent app's default skills path, using the folder name "jeffrey-product-ops-skill".
 3. Then change only the parts of this skill that must bind to the current agent, following that spec. Do not read through the process prose in references/ or examples/.
 4. Copy local.example.md to local.md (git-ignored) and fill in this machine's servers, domains, feed, key paths and other bindings.
 ```
@@ -29,7 +29,7 @@ Steps:
 
 ## How to use
 
-Conditional auto-load: the description fires when the conversation touches publishing, packaging, update channels, self-hosted sites, cloud servers, DNS, certificates, storage/uploads, or a stuck update; `@jeffrey-release-ops-skill` or `/jeffrey-release-ops-skill` also pastes the hub.
+Conditional auto-load: the description fires when the conversation touches publishing, packaging, update channels, self-hosted sites, cloud servers, DNS, certificates, storage/uploads, or a stuck update; `@jeffrey-product-ops-skill` or `/jeffrey-product-ops-skill` also pastes the hub.
 
 | You say | What happens |
 |---------|--------------|
