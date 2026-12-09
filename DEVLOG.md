@@ -1,5 +1,11 @@
 # 更新日志
 
+## 2026-12-09 11:46 +08
+
+- 改了什么：新增 references/token-lifecycle.md（令牌申请/延长/更换/到期诊断/三处回读验收），全部步骤来自浏览器实测：Edit 与权限编辑均无有效期字段，Regenerate 表单带有效期下拉（默认 30 天）且旧秘密立即失效，故延长＝再生成兼更换；枢纽路由、关联记录、双语 README 功能与调用行、local 模板与本机绑定新增 GITHUB_TOKEN_FILE / GITHUB_TOKEN_EXPIRES 两键同步。
+- 为何：用户问令牌申请/延长/更换流程是否有必要写入，拍板三件套全写并要求写完实测；90 天有效期是已知必然故障点。
+- 涉及：references/token-lifecycle.md、SKILL.md、references/cross-reference.md、README.md、README-EN.md、local.example.md、local.md（不入库）、DEVLOG.md。
+
 ## 2026-12-09 11:32 +08
 
 - 改了什么：技能整体改名 jeffrey-release-ops-skill → jeffrey-product-ops-skill：GitHub 仓库改名、本机技能目录改名、远端地址更新、frontmatter name 与枢纽标题、双语 README 的标题/安装提示词/调用名全部同步；fleet 内无其他技能或规则引用旧名，无需外部指针修复。
