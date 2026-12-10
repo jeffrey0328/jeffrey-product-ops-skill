@@ -1,6 +1,11 @@
 # 更新日志
 
-<<<<<<< Updated upstream
+## 2026-12-10 11:45 +08
+
+- 改了什么：新增当前 Agent 专属说明文件 `antigravity-spec.md`（说明网络发布、SSH、远端回读与工作区外 `local.md` 目标访问需在 Windows 下开启 `BypassSandbox`，并遵循 PowerShell 5.1 命令分隔语法）。
+- 为何：用户要求按当前 Agent 规范完成适配；专属适配按规范落到 `antigravity/main` 分支的 `antigravity-spec.md`。
+- 涉及：`antigravity-spec.md`（新）、`DEVLOG.md`；其余配套文件无需修改。
+
 ## 2026-12-09 20:19 +08
 
 - 改了什么：通用发布流程的续传一步与保证一条补「优先本机暂存」：中断运行保留的暂存若清单与服务面逐字节一致，直接从暂存上传补建发布主机，不再经服务面的大文件下载路由重下；经验记录的对应蒸馏行与日志同步。
@@ -12,13 +17,6 @@
 - 改了什么：经验记录补两条蒸馏行与完整日志：发布中途断传会在发布主机留下只含清单的草稿 release，草稿没有 git tag，删除时带 --cleanup-tag 会 422，应不带该 flag 删除后重跑发布脚本走「从站点自有安装包补建」分支；供应商 web 终端的 AI 会在提示行塞一条建议命令，输入前先清行、按输出回读验证。
 - 为何：本机首次跑站点双表面发布时安装包上传遇连接 EOF 中断，留下半资产草稿；OrcaTerm 终端提示行出现非输入命令，两者都是本轮实测的新坑。
 - 涉及：memory/pitfalls.md、DEVLOG.md。
-=======
-## 2026-12-10 11:45 +08
-
-- 改了什么：新增当前 Agent 专属说明文件 `antigravity-spec.md`（说明网络发布、SSH、远端回读与工作区外 `local.md` 目标访问需在 Windows 下开启 `BypassSandbox`，并遵循 PowerShell 5.1 命令分隔语法）。
-- 为何：用户要求按当前 Agent 规范完成适配；专属适配按规范落到 `antigravity/main` 分支的 `antigravity-spec.md`。
-- 涉及：`antigravity-spec.md`（新）、`DEVLOG.md`；其余配套文件无需修改。
->>>>>>> Stashed changes
 
 ## 2026-12-09 16:12 +08
 
